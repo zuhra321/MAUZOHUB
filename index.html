@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MAUZOHUB">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>MAUZOHUB</title>
+</head>
+<body>
+
+<div id="toast"></div>
+<div id="modal"></div>
+
+<section id="setup" class="hide">
+  <div class="logo" style="font-size:30px;text-align:center">MAUZOHUB</div>
+  <p class="mu" style="text-align:center">One-time setup: paste your Supabase details (Project Settings → API).</p>
+  <input id="su" placeholder="Project URL (https://xxxx.supabase.co)" autocapitalize="off" autocorrect="off">
+  <input id="sk" placeholder="anon public key" autocapitalize="off" autocorrect="off">
+  <button class="btn" onclick="saveSetup()">Save and continue</button>
+</section>
+
+<section id="auth" class="hide">
+  <div class="logo" style="font-size:32px;text-align:center">MAUZOHUB</div>
+  <p class="mu" style="text-align:center">Sign in to manage your business</p>
+  <input id="em" type="email" placeholder="Email" autocomplete="email" autocapitalize="off">
+  <input id="pw" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+  <button class="btn" onclick="auth('in')">Sign in</button>
+  <button class="btn ghost" onclick="auth('up')">Create account</button>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <div class="logo">MAUZOHUB</div>
+    <button onclick="out()" style="background:none;border:0;color:var(--mu);font-size:15px">Sign out</button>
+  </header>
+  <main id="view"></main>
+  <nav id="nav"></nav>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
